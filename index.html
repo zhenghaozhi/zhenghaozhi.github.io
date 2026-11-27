@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haozhi Zheng</title>
+  <meta
+    name="description"
+    content="Haozhi Zheng (郑皓之) — RL Team at Kimi (Moonshot AI), CS senior at Tsinghua University."
+  />
+  <meta property="og:title" content="Haozhi Zheng" />
+  <meta
+    property="og:description"
+    content="RL Team · Kimi (Moonshot AI) · CS, Tsinghua University."
+  />
+  <meta property="og:image" content="./assets/avatar.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Resolve light/dark mode before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get("theme");
+        var saved = localStorage.getItem("hz_v6_theme");
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme =
+          q === "dark" || q === "light"
+            ? q
+            : saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+                ? "dark"
+                : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="top-controls">
+      <button
+        type="button"
+        class="control-icon theme-toggle"
+        id="themeToggle"
+        aria-label="Switch to dark mode"
+        title="Switch to dark mode"
+      >
+        <svg class="icon-layer icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <svg class="icon-layer icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+      </button>
+      <span class="control-sep" aria-hidden="true">·</span>
+      <button
+        type="button"
+        class="control-icon lang-toggle"
+        id="langToggle"
+        data-lang="en"
+        aria-label="切换为中文"
+        title="切换为中文"
+      >
+        <svg class="icon-lang" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="glyph-zh">
+            <path d="m5 8 6 6"></path>
+            <path d="m4 14 6-6 2-3"></path>
+            <path d="M2 5h12"></path>
+            <path d="M7 2h1"></path>
+          </g>
+          <g class="glyph-en">
+            <path d="m22 22-5-10-5 10"></path>
+            <path d="M14 18h6"></path>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <div class="layout">
+      <aside class="profile" aria-label="Profile">
+        <img
+          class="avatar"
+          src="./assets/avatar.jpg"
+          alt="Haozhi Zheng"
+          width="132"
+          height="132"
+          decoding="async"
+        />
+
+        <div class="profile-body">
+          <div class="unit-stage" id="profileIntroStage">
+            <div class="stage-live" id="profileIntro" data-unit-lang="en">
+              <div class="name-block">
+                <h1 id="name">Haozhi Zheng</h1>
+                <span class="alt-name" id="altName">郑皓之</span>
+              </div>
+
+              <p class="role" id="subtitle">RL Team · Kimi (Moonshot AI)</p>
+              <p class="affiliation" id="affiliation">Tsinghua University · CS '27</p>
+            </div>
+          </div>
+
+          <div class="meta-wrap" id="metaWrap">
+            <div class="unit-stage" id="metaStage">
+              <ul class="meta-list stage-live" id="metaList" data-unit-lang="en">
+                <li class="meta-item muted" id="locationItem">Beijing</li>
+                <li class="meta-item meta-links">
+                  <a href="https://scholar.google.com/citations?hl=en&amp;user=F-lFlwkAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                </li>
+                <li class="meta-item">
+                  <span class="contact-group">
+                    <a href="mailto:zhenghaozhi@moonshot.ai">zhenghaozhi@moonshot.ai</a>
+                    <button type="button" class="copy-btn" data-copy="zhenghaozhi@moonshot.ai" aria-label="Copy email address">copy</button>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="stream">
+        <section class="section" id="aboutSection" aria-labelledby="aboutHeading">
+          <div class="section-head section-head-first" id="aboutHead">
+            <div class="unit-stage" id="aboutStage">
+              <div class="stage-live" id="aboutUnit" data-unit-lang="en">
+                <h2 class="section-title" id="aboutHeading">About</h2>
+                <div class="bio" id="bioParagraphs">
+                  <p class="bio-p">
+                    I am a senior undergraduate in Computer Science at <strong>Tsinghua University</strong> (Class of 2027), where I conducted research at <strong>KEG Lab</strong> advised by <a href="https://keg.cs.tsinghua.edu.cn/yuxiao/" target="_blank" rel="noopener noreferrer">Prof. Yuxiao Dong</a>.
+                  </p>
+                  <p class="bio-p">
+                    I am also a member of the <strong>RL Team</strong> at <strong>Kimi (Moonshot AI)</strong>, focusing on Coding Post-Training. Previously, I interned with the Coding Post-Training and VLM teams at <strong>Zhipu AI</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="workSection" aria-labelledby="workHeading">
+          <div class="section-head" id="workHead">
+            <div class="unit-stage" id="workHeadStage">
+              <h2 class="section-title stage-live" id="workHeading" data-unit-lang="en">Selected Work</h2>
+            </div>
+          </div>
+          <div class="work-list" id="workList">
+            <article class="work-item unit-stage">
+              <div class="stage-live" data-unit-lang="en">
+                <div class="work-head">
+                  <h3 class="work-title">
+                    <a class="work-link" href="https://www.kimi.com/en/blog/kimi-k3-1-pro" target="_blank" rel="noopener noreferrer">Kimi K3.1<span class="ext-arrow" aria-hidden="true">↗</span></a>
+                  </h3>
+                  <span class="work-meta">Kimi · 2026</span>
+                </div>
+                <p class="work-desc">
+                  Core contributor to Coding Post-Training. Independently designed and implemented the OPSD Recipe, and led coding benchmark optimization and evaluation infrastructure achieving near-SOTA performance on Terminal-Bench 4.0, DeepSWE v1.1, and Terminal-Bench-Science 0.1.
+                </p>
+                <p class="metrics">
+                  <span class="metric">Terminal-Bench 4.0 <strong>65.7</strong> <em>(near-SOTA)</em></span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="metric">DeepSWE v1.1 <strong>75.5</strong></span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="metric">Terminal-Bench-Science 0.1 <strong>38.1</strong></span>
+                </p>
+              </div>
+            </article>
+
+            <article class="work-item unit-stage">
+              <div class="stage-live" data-unit-lang="en">
+                <div class="work-head">
+                  <h3 class="work-title">
+                    <a class="work-link" href="https://www.kimi.com/en/blog/kimi-k3" target="_blank" rel="noopener noreferrer">Kimi K3<span class="ext-arrow" aria-hidden="true">↗</span></a>
+                  </h3>
+                  <span class="work-meta">Kimi · 2026</span>
+                </div>
+                <p class="work-desc">
+                  Contributor to Coding Post-Training. Led optimization for Terminal-Bench 2.1, achieving near-SOTA performance, and proposed, designed, and implemented <code>msh-synthesis</code>, a post-training infrastructure framework.
+                </p>
+                <p class="metrics">
+                  <span class="metric">Terminal-Bench 2.1 <strong>88.3</strong> <em>(near-SOTA)</em></span>
+                </p>
+              </div>
+            </article>
+
+            <article class="work-item unit-stage">
+              <div class="stage-live" data-unit-lang="en">
+                <div class="work-head">
+                  <h3 class="work-title">
+                    <a class="work-link" href="https://z.ai/blog/glm-5.2" target="_blank" rel="noopener noreferrer">GLM-5.2<span class="ext-arrow" aria-hidden="true">↗</span></a>
+                  </h3>
+                  <span class="work-meta">Zhipu AI · 2026</span>
+                </div>
+                <p class="work-desc">
+                  Contributor to Coding Post-Training. Architected the end-to-end Post-Training Coding Evaluation platform and designed Anti-Hack Guard, a high-recall, low-cost anti-hacking solution tailored for coding scenarios across both training and evaluation.
+                </p>
+              </div>
+            </article>
+
+            <article class="work-item unit-stage">
+              <div class="stage-live" data-unit-lang="en">
+                <div class="work-head">
+                  <h3 class="work-title">
+                    <a class="work-link" href="https://docs.z.ai/guides/vlm/glm-5v-turbo" target="_blank" rel="noopener noreferrer">GLM-5V-Turbo<span class="ext-arrow" aria-hidden="true">↗</span></a>
+                  </h3>
+                  <span class="work-meta">Zhipu AI · 2024 — 2026</span>
+                </div>
+                <p class="work-desc">
+                  Worked across VLM agents, coding, and GUI grounding to advance end-to-end Computer-Use Agent (CUA) capabilities. Independently led GUI grounding data construction (40M+ curated samples), model training, and the design of two internal evaluation benchmarks.
+                </p>
+                <p class="metrics">
+                  <span class="metric">OSWorld-G <strong>71.6</strong> <em>(All-Size SOTA)</em></span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="metric">ScreenSpot-V2 <strong>91.8</strong></span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="metric">ScreenSpot-Pro <strong>55.8</strong></span>
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="expSection" aria-labelledby="expHeading">
+          <div class="section-head" id="expHead">
+            <div class="unit-stage" id="expHeadStage">
+              <h2 class="section-title stage-live" id="expHeading" data-unit-lang="en">Experience &amp; Education</h2>
+            </div>
+          </div>
+          <ul class="ledger" id="ledgerList">
+            <li class="ledger-row unit-stage">
+              <div class="ledger-row-grid stage-live" data-unit-lang="en">
+                <span class="ledger-period">2026.10 — Present</span>
+                <div class="ledger-body">
+                  <strong>Kimi (Moonshot AI)</strong>
+                  <span class="ledger-role">Full-time Equivalent, RL Team</span>
+                </div>
+              </div>
+            </li>
+            <li class="ledger-row unit-stage">
+              <div class="ledger-row-grid stage-live" data-unit-lang="en">
+                <span class="ledger-period">2026.07 — 2026.10</span>
+                <div class="ledger-body">
+                  <strong>Kimi (Moonshot AI)</strong>
+                  <span class="ledger-role">Intern, RL Team</span>
+                </div>
+              </div>
+            </li>
+            <li class="ledger-row unit-stage">
+              <div class="ledger-row-grid stage-live" data-unit-lang="en">
+                <span class="ledger-period">2026.05 — 2026.07</span>
+                <div class="ledger-body">
+                  <strong>Zhipu AI</strong>
+                  <span class="ledger-role">Intern, Coding Post-Training Team</span>
+                </div>
+              </div>
+            </li>
+            <li class="ledger-row unit-stage">
+              <div class="ledger-row-grid stage-live" data-unit-lang="en">
+                <span class="ledger-period">2024.11 — 2026.05</span>
+                <div class="ledger-body">
+                  <strong>Zhipu AI</strong>
+                  <span class="ledger-role">Intern, VLM Team</span>
+                </div>
+              </div>
+            </li>
+            <li class="ledger-row unit-stage">
+              <div class="ledger-row-grid stage-live" data-unit-lang="en">
+                <span class="ledger-period">2024.04 — 2026.05</span>
+                <div class="ledger-body">
+                  <strong>KEG Lab, Tsinghua University</strong>
+                  <span class="ledger-role">Undergraduate Researcher (SRT), advised by <a href="https://keg.cs.tsinghua.edu.cn/yuxiao/" target="_blank" rel="noopener noreferrer">Prof. Yuxiao Dong</a></span>
+                </div>
+              </div>
+            </li>
+            <li class="ledger-row unit-stage">
+              <div class="ledger-row-grid stage-live" data-unit-lang="en">
+                <span class="ledger-period">2023.09 — 2027.07</span>
+                <div class="ledger-body">
+                  <strong>Tsinghua University</strong>
+                  <span class="ledger-role">B.E. in Computer Science and Technology (Expected)</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <footer class="footer" id="pageFooter">
+          <div class="unit-stage" id="footerStage">
+            <div class="footer-inner stage-live" id="footerInner" data-unit-lang="en">
+              <span id="footerMeta">Updated Nov 2026</span>
+              <span id="footerNote">Open to discussions on RL, post-training, and agents.</span>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
